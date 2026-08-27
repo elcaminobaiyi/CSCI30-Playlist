@@ -6,3 +6,15 @@ using namespace std;
 
 // Write all of the methods for the Song class here.
 
+void Song::setTitle(string t){
+    title = t;
+}
+void Song::setArtist(string a){
+    artist = a;
+}
+void Song::setDuration(int d){
+    duration = d;
+}
+void Song::printSong(){
+    cout << "The song " << title << " is " << duration << " seconds and was performed by " << artist << endl;
+}
