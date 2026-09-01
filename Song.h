@@ -7,6 +7,7 @@ using namespace std;
 // Write the class definition for Song here
 class Song{
 public:
+    static Song* createSong(string t, string a, int d);
     void setTitle(string t);
     void setArtist(string a);
     void setDuration(int d);
