@@ -24,5 +24,5 @@ void Song::setDuration(int d){
     duration = d;
 }
 void Song::printSong(){
-    cout << "The song " << title << " is " << duration << " seconds and was performed by " << artist << endl;
+    cout << "The song \"" << title << "\" is " << duration << " seconds, performed by " << artist << "." << endl;
 }

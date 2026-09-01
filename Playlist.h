@@ -1,4 +1,5 @@
-#include "Song.cpp"
+#pragma once
+#include "Song.h"
 
 class Playlist{
 public:

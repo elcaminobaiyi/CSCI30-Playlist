@@ -1,4 +1,4 @@
-#include "Playlist.cpp"
+#include "Playlist.h"
 #include <iostream>
 using namespace std;
 
@@ -30,6 +30,7 @@ void buildPlaylist(){
     cout << endl;
     cout << "Current Playlist:" << endl;
     p->printPlaylist();
+    cout << endl;
 
     cout << "Enter two indices to swap (e.g., 0 2): " << endl;
     cin.ignore();
