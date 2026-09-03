@@ -6,12 +6,15 @@ using namespace std;
 
 // Write all of the methods for the Song class here.
 
-Song* Song::createSong(string t, string a, int d){
-    Song *s = new Song;
-    s->setTitle(t);
-    s->setArtist(a);
-    s->setDuration(d);
-    return s;
+Song::Song(string t, string a, int d){
+    title = t;
+    artist = a;
+    duration = d;
+}
+
+Song::~Song(){
+    cout << "Destroying Song:" << endl;
+    printSong();
 }
 
 void Song::setTitle(string t){

@@ -4,10 +4,10 @@ using namespace std;
 
 void buildPlaylist(){
     int size;
-    Playlist* p = new Playlist;
     cout << "How many songs are in your playlist? " << endl;
     cin >> size;
-    p->allocatePlaylist(size);
+    Playlist *p = new Playlist(size);
+
 
     for (int i = 1; i <= size; i++){
         string t, a;
@@ -23,7 +23,7 @@ void buildPlaylist(){
         cout << "Duration (seconds): " << endl;
         cin >> d;
 
-        Song *s = Song::createSong(t, a, d);
+        Song *s = new Song(t, a, d);
         p->addSong(s, i-1);
     }
 
@@ -41,4 +41,6 @@ void buildPlaylist(){
 
     cout << "New Playlist Order: " << endl;
     p->printPlaylist();
+
+    delete p;
 }
