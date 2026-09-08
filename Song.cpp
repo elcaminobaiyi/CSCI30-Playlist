@@ -6,10 +6,8 @@ using namespace std;
 
 // Write all of the methods for the Song class here.
 
-Song::Song(string t, string a, int d){
-    title = t;
-    artist = a;
-    duration = d;
+Song::Song(string t, string a, int d, string al) : AudioStream(t, a, d){
+    album = al;
 }
 
 Song::~Song(){
@@ -17,15 +15,6 @@ Song::~Song(){
     printSong();
 }
 
-void Song::setTitle(string t){
-    title = t;
-}
-void Song::setArtist(string a){
-    artist = a;
-}
-void Song::setDuration(int d){
-    duration = d;
-}
 void Song::printSong(){
     cout << "The song \"" << title << "\" is " << duration << " seconds, performed by " << artist << "." << endl;
 }

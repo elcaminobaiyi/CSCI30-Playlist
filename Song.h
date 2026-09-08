@@ -1,17 +1,13 @@
 #pragma once
+#include "AudioStream.h"
 #include <iostream>
 using namespace std;
 
-class Song{
+class Song : public AudioStream{
 public:
-    Song(string, string, int);
-    void setTitle(string t);
-    void setArtist(string a);
-    void setDuration(int d);
+    Song(string, string, int, string);
     void printSong();
     ~Song();
 private:
-    string title;
-    string artist;
-    int duration;
+    string album;
 };
