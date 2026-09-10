@@ -19,3 +19,15 @@ void AudioStream::setDuration(int d){
 void AudioStream::print(){
     cout << "The stream \"" << title << "\" is " << duration << " seconds, performed by " << artist << "." << endl;
 }
+
+string AudioStream::getTitle(){
+    return title;
+}
+
+string AudioStream::getArtist(){
+    return artist;
+}
+
+int AudioStream::getDuration(){
+    return duration;
+}

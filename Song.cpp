@@ -16,5 +16,5 @@ Song::~Song(){
 }
 
 void Song::printSong(){
-    cout << "The song \"" << title << "\" is " << duration << " seconds, performed by " << artist << "." << endl;
+    cout << "The song \"" << getTitle() << "\" is " << getDuration() << " seconds, performed by " << getArtist() << "." << endl;
 }

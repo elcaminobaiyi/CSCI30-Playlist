@@ -14,4 +14,7 @@ public:
     voidsetTitle(string t);
     void setArtist(string a);
     void setDuration(int d);
+    string getTitle();
+    string getArtist();
+    int getDuration();
 };
