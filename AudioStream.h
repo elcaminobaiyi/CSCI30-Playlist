@@ -11,10 +11,12 @@ private:
 public:
     AudioStream(string t, string a, int d);
     void print() const;
-    voidsetTitle(string t);
+    void setTitle(string t);
     void setArtist(string a);
     void setDuration(int d);
-    string getTitle();
-    string getArtist();
-    int getDuration();
+    string getTitle() const;
+    string getArtist() const;
+    int getDuration() const;
+    virtual ~AudioStream();
+    virtual void play() const = 0;
 };

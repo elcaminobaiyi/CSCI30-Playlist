@@ -1,16 +1,19 @@
 #pragma once
+#include "AudioStream.h"
 #include "Song.h"
 
 class Playlist{
 public:
-    Playlist(int size);
+    Playlist(int capacity);
     void swapSongs(int index1, int index2);
     void printPlaylist();
-    void addSong(Song* s, int i);
+    bool addStream(AudioStream* s);
+    void playAll();
     ~Playlist();
 
 private:
-    Song** arrayPtr;
-    int size;
+    AudioStream** arrayPtr;
+    int capacity;
+    int counter;
 
 };

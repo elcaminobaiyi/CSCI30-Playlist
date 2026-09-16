@@ -6,6 +6,9 @@ AudioStream::AudioStream(string t, string a, int d){
     duration = d;
 }
 
+AudioStream::~AudioStream(){
+    // cout << "Destroying AudioStream" << endl;
+}
 void AudioStream::setTitle(string t){
     title = t;
 }
@@ -16,18 +19,18 @@ void AudioStream::setDuration(int d){
     duration = d;
 }
 
-void AudioStream::print(){
+void AudioStream::print() const{
     cout << "The stream \"" << title << "\" is " << duration << " seconds, performed by " << artist << "." << endl;
 }
 
-string AudioStream::getTitle(){
+string AudioStream::getTitle() const{
     return title;
 }
 
-string AudioStream::getArtist(){
+string AudioStream::getArtist() const{
     return artist;
 }
 
-int AudioStream::getDuration(){
+int AudioStream::getDuration() const{
     return duration;
 }

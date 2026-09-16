@@ -5,7 +5,7 @@
 class Podcast : public AudioStream{
 public:
     Podcast(string, string, int, int, string);
-    void play();
+    void play() const;
     ~Podcast();
 
 private:

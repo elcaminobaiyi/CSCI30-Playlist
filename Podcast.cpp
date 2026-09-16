@@ -7,10 +7,11 @@ Podcast::Podcast(string t, string a, int d, int e, string g) : AudioStream(t, a,
     guest = g;
 }
 
-void Podcast::play(){
-    cout << "Now playing Podcast: " << getTitle() << " Episode #" << episodeNumber << ", featuring " << guest << "."
+void Podcast::play() const{
+    cout << "Now playing Podcast: " << getTitle() << " Episode #" << episodeNumber << ", featuring " << guest << "." << endl;
 }
 
 Podcast::~Podcast(){
-    cout << "Destroying Podcast: " << print();
+    cout << "Destroying Podcast: " << endl;
+    print();
 }

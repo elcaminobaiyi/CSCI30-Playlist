@@ -1,20 +1,17 @@
 #include <iostream>
-#include "Song.h"    // Song.h has been included
+#include "Song.h"
 using namespace std;
 
-// Write the class definition for Song in THE OTHER FILE Song.h (see tabs at the top)
-
-// Write all of the methods for the Song class here.
-
-Song::Song(string t, string a, int d, string al) : AudioStream(t, a, d){
-    album = al;
-}
+Song::Song(string t, string a, int d) : AudioStream(t, a, d){}
 
 Song::~Song(){
     cout << "Destroying Song:" << endl;
-    printSong();
+    print();
 }
 
-void Song::printSong(){
-    cout << "The song \"" << getTitle() << "\" is " << getDuration() << " seconds, performed by " << getArtist() << "." << endl;
+void Song::play() const{
+    cout << "Now playing Song: " << getTitle() << " by " << getArtist() << "." << endl;
 }
+// void Song::printSong(){
+//     cout << "The song \"" << getTitle() << "\" is " << getDuration() << " seconds, performed by " << getArtist() << "." << endl;
+// }
