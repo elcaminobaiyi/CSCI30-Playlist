@@ -1,6 +1,6 @@
 #include "AudioStream.h"
 
-AudioStream::AudioStream(string t, string a, int d){
+AudioStream::AudioStream(string t, string a, int d) : buffer(d, t){
     title = t;
     artist = a;
     duration = d;

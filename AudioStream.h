@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include "AudioBuffer.h"
 using namespace std;
 
 class AudioStream{
@@ -7,7 +8,7 @@ private:
     string title;
     string artist;
     int duration;
-
+    AudioBuffer buffer;
 public:
     AudioStream(string t, string a, int d);
     void print() const;
