@@ -7,7 +7,7 @@ AudioStream::AudioStream(string t, string a, int d) : buffer(d, t){
 }
 
 AudioStream::~AudioStream(){
-    // cout << "Destroying AudioStream" << endl;
+    cout << "Destroying the AudioStream: " << title << endl;
 }
 void AudioStream::setTitle(string t){
     title = t;

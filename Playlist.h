@@ -8,14 +8,14 @@ public:
     Playlist(int capacity);
     void swapSongs(int index1, int index2);
     void printPlaylist();
-    bool addStream(AudioStream* s);
+    bool addStream(shared_ptr<AudioStream> s);
     void addSong(string title, string artist, int duration);
     void addPodcast(string title, string host, int duration, int episode, string guest);
     void playAll();
-    ~Playlist();
+    virtual ~Playlist();
 
-private:
-    AudioStream** arrayPtr;
+protected:
+    unique_ptr<shared_ptr<AudioStream>[]> arrayPtr;
     int capacity;
     int counter;
 

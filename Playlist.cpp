@@ -5,20 +5,17 @@
 // }
 
 Playlist::Playlist(int capacity){
-    arrayPtr = new AudioStream *[capacity];
+    arrayPtr = make_unique<shared_ptr<AudioStream>[]>(capacity);
     this->capacity = capacity;
     counter = 0;
 }
 
 Playlist::~Playlist(){
-    for (int i = 0; i < counter; i++){
-        delete arrayPtr[i];
-    }
-    delete [] arrayPtr;
+    cout << "Destroying the Playlist: " << endl;
 }
 
 void Playlist::swapSongs(int index1, int index2){
-    AudioStream* temp = arrayPtr[index1];
+    shared_ptr<AudioStream> temp = arrayPtr[index1];
     arrayPtr[index1] = arrayPtr[index2];
     arrayPtr[index2] = temp;
 }
@@ -40,9 +37,8 @@ void Playlist::playAll(){
 
 void Playlist::addSong(string title, string artist, int duration){
     try{
-        cout << "Adding Song: " << title << "..." << endl;
-        Song *temp = new Song(title, artist, duration);
-        addStream(temp);
+        cout << "Adding Song " << title << "..." << endl;
+        addStream(make_shared<Song>(title, artist, duration));
     }
     catch(const runtime_error& e){
         cout << "[Playlist]: Failed to add " << title << "-> " << e.what() << endl;
@@ -51,15 +47,14 @@ void Playlist::addSong(string title, string artist, int duration){
 void Playlist::addPodcast(string title, string host, int duration, int episode, string guest){
     try{
         cout << "Adding Podcast: " << title << "..." << endl;
-        Podcast *temp = new Podcast(title, host, duration, episode, guest);
-        addStream(temp);
+        addStream(make_shared<Podcast>(title, host, duration, episode, guest));
     }
     catch(const runtime_error& e){
         cout << "[Playlist]: Failed to add " << title << "-> " << e.what() << endl;
     }
 }
 
-bool Playlist::addStream(AudioStream* s){
+bool Playlist::addStream(shared_ptr<AudioStream> s){
     if (counter < capacity){
         arrayPtr[counter] = s;
         counter++;

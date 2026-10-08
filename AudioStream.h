@@ -4,7 +4,7 @@
 using namespace std;
 
 class AudioStream{
-private:
+protected:
     string title;
     string artist;
     int duration;
